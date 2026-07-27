@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Photon Ink AI | The Digital Senior Research Fellow</title>
     
-    <!-- Favicon & New Logo Reference -->
+    <!-- Updated Brand Favicon -->
     <link rel="icon" type="image/jpeg" href="WhatsApp Image 2026-07-27 at 13.27.51.jpeg">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -16,13 +16,12 @@
             theme: {
                 extend: {
                     colors: {
-                        photonBone: '#FDFBF7',
-                        photonCard: '#FFFFFF',
-                        photonInk: '#1A1A1A',
+                        photonWhite: '#FAFAFA',
+                        photonInk: '#111827',
                         photonGold: '#B8965D',
-                        photonGoldHover: '#9A7B46',
-                        photonMuted: '#6B7280',
-                        photonBorder: '#E5E0D8'
+                        photonGoldHover: '#9A7B45',
+                        photonMuted: '#4B5563',
+                        photonCard: '#FFFFFF',
                     },
                     fontFamily: {
                         serif: ['"Playfair Display"', 'serif'],
@@ -35,30 +34,48 @@
     
     <style>
         html { scroll-behavior: smooth; }
-        body { background-color: #FDFBF7; color: #1A1A1A; overflow-x: hidden; }
+        body { background-color: #FAFAFA; color: #111827; overflow-x: hidden; }
         
-        .gold-gradient-text {
-            background: linear-gradient(75deg, #B8965D 0%, #D4AF37 50%, #9A7B46 100%);
+        /* Gold Gradient Text */
+        .gold-ink-text {
+            background: linear-gradient(75deg, #B8965D 0%, #D4AF37 50%, #8A6D3B 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-size: 200% auto;
-            animation: shine 6s linear infinite;
+            animation: shine 4s linear infinite;
         }
         @keyframes shine { to { background-position: 200% center; } }
-        
+
+        /* World-Class Card Styling */
         .editorial-card {
             background: #FFFFFF;
-            border: 1px solid #E5E0D8;
-            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
-            transition: all 0.3s ease;
+            border: 1px solid rgba(184, 150, 93, 0.15);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .editorial-card:hover {
-            border-color: #B8965D;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px -5px rgba(184, 150, 93, 0.12);
+            border-color: rgba(184, 150, 93, 0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(184, 150, 93, 0.12);
         }
 
-        /* Typewriter Cursor Effect */
+        /* Floating Image Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(10px) rotate(-1deg); }
+        }
+        .animate-float-reverse {
+            animation: floatReverse 7s ease-in-out infinite;
+        }
+
+        /* Typewriter Cursor */
         .cursor {
             display: inline-block;
             width: 2px;
@@ -67,13 +84,6 @@
             animation: blink 1s infinite;
         }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-        
-        .ink-flow {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            color: #B8965D;
-            min-height: 1.5em;
-        }
 
         /* Mobile Menu Overlay */
         #mobile-menu {
@@ -82,185 +92,168 @@
         .menu-open #mobile-menu {
             transform: translateX(0);
         }
+        
+        /* Modal Backdrop */
+        .modal-blur {
+            backdrop-filter: blur(8px);
+        }
     </style>
 </head>
-<body class="font-sans selection:bg-photonGold selection:text-white">
+<body class="selection:bg-photonGold selection:text-white">
 
-    <!-- Navigation Bar -->
-    <nav class="flex justify-between items-center p-5 lg:px-16 border-b border-photonBorder sticky top-0 bg-photonBone/90 backdrop-blur-md z-[100]">
+    <!-- NAVIGATION BAR -->
+    <nav class="flex justify-between items-center p-4 lg:px-16 border-b border-gray-200/80 sticky top-0 bg-photonWhite/90 backdrop-blur-md z-[100]">
         <a href="index.html" class="flex items-center space-x-3">
-            <img src="WhatsApp Image 2026-07-27 at 13.27.51.jpeg" alt="Photon Ink AI Logo" class="h-10 w-auto lg:h-12 rounded-sm object-contain">
+            <img src="WhatsApp Image 2026-07-27 at 13.27.51.jpeg" alt="Photon Ink AI Logo" class="h-10 w-auto lg:h-12 rounded-sm shadow-sm">
+            <span class="font-serif font-bold text-lg lg:text-xl tracking-tight text-photonInk">Photon Ink <span class="text-photonGold italic">AI</span></span>
         </a>
         
-        <div class="hidden md:flex space-x-8 text-[11px] uppercase tracking-[0.25em] text-photonInk font-semibold items-center">
+        <div class="hidden md:flex space-x-8 text-[11px] uppercase tracking-[0.2em] font-semibold text-photonInk items-center">
             <a href="#mission" class="hover:text-photonGold transition-all">Mission</a>
-            <a href="#gallery" class="hover:text-photonGold transition-all">Showcase</a>
             <a href="#pillars" class="hover:text-photonGold transition-all">What We Do</a>
             <a href="team.html" class="hover:text-photonGold transition-all">The Team</a>
-            <button onclick="openModal()" class="px-5 py-2.5 bg-photonInk text-white rounded-sm hover:bg-photonGold transition-all text-[10px] tracking-[0.2em] uppercase font-bold">
+            <button onclick="openPolicyModal()" class="px-5 py-2.5 bg-photonInk text-white rounded-full hover:bg-photonGold transition-all shadow-md">
                 Submit Project
             </button>
             <a href="contact.html" class="hover:text-photonGold transition-all">Contact</a>
         </div>
 
-        <div class="md:hidden text-photonInk cursor-pointer p-2" onclick="toggleMenu()">
+        <div class="md:hidden text-photonInk cursor-pointer" onclick="toggleMenu()">
             <svg id="menu-icon" width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/>
             </svg>
         </div>
     </nav>
 
-    <!-- Mobile Drawer Navigation -->
-    <div id="mobile-menu" class="fixed inset-0 bg-photonBone z-[90] translate-x-full flex flex-col items-center justify-center space-y-8 md:hidden px-6">
-        <a href="#mission" onclick="toggleMenu()" class="text-photonInk text-lg uppercase tracking-widest font-medium">Mission</a>
-        <a href="#gallery" onclick="toggleMenu()" class="text-photonInk text-lg uppercase tracking-widest font-medium">Showcase</a>
-        <a href="#pillars" onclick="toggleMenu()" class="text-photonInk text-lg uppercase tracking-widest font-medium">What We Do</a>
-        <a href="team.html" onclick="toggleMenu()" class="text-photonInk text-lg uppercase tracking-widest font-medium">The Team</a>
-        <button onclick="toggleMenu(); openModal();" class="w-full max-w-xs py-4 bg-photonGold text-white text-sm uppercase tracking-widest font-bold rounded-sm">
+    <!-- MOBILE MENU OVERLAY -->
+    <div id="mobile-menu" class="fixed inset-0 bg-photonWhite z-[90] translate-x-full flex flex-col items-center justify-center space-y-8 md:hidden px-6 text-center">
+        <a href="#mission" onclick="toggleMenu()" class="text-photonInk text-lg uppercase tracking-widest font-medium hover:text-photonGold">Mission</a>
+        <a href="#pillars" onclick="toggleMenu()" class="text-photonInk text-lg uppercase tracking-widest font-medium hover:text-photonGold">What We Do</a>
+        <a href="team.html" onclick="toggleMenu()" class="text-photonInk text-lg uppercase tracking-widest font-medium hover:text-photonGold">The Team</a>
+        <button onclick="toggleMenu(); openPolicyModal();" class="w-full py-4 bg-photonGold text-white text-sm uppercase tracking-widest font-bold rounded-full shadow-lg">
             Submit Project
         </button>
-        <a href="contact.html" onclick="toggleMenu()" class="text-photonInk text-lg uppercase tracking-widest font-medium">Contact</a>
+        <a href="contact.html" onclick="toggleMenu()" class="text-photonInk text-lg uppercase tracking-widest font-medium hover:text-photonGold">Contact</a>
     </div>
 
-    <!-- Hero Header -->
-    <header class="relative flex flex-col items-center justify-center text-center px-6 py-16 lg:py-28 min-h-[70vh]">
-        <div data-aos="fade-up" data-aos-duration="1000" class="max-w-4xl mx-auto">
-            <h2 class="text-photonGold uppercase tracking-[0.4em] text-[11px] mb-4 font-bold">
-                Your Digital Academic Success Partner
-            </h2>
-            <h1 class="font-serif text-4xl sm:text-6xl lg:text-8xl font-normal leading-tight text-photonInk mb-6">
-                Turning Ideas Into <br />
-                <span class="italic gold-gradient-text">Landmark Studies.</span>
-            </h1>
-
-            <div class="mb-8 ink-flow text-base sm:text-xl lg:text-2xl h-8">
-                <span id="typing-text"></span><span class="cursor">|</span>
-            </div>
-
-            <p class="text-photonMuted max-w-xl mx-auto mb-10 text-base md:text-lg font-light leading-relaxed">
-                We synthesize complex raw research and fragmented notes into clear, defensible academic discourse that gets noticed.
-            </p>
+    <!-- HERO HEADER SECTION -->
+    <header class="relative px-6 py-16 lg:py-24 max-w-7xl mx-auto min-h-[85vh] flex flex-col justify-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                <button onclick="openModal()" class="w-full sm:w-auto bg-photonGold text-white px-10 py-4 text-[11px] uppercase tracking-[0.25em] font-bold hover:bg-photonGoldHover transition-all shadow-md">
-                    Book Your Space
-                </button>
-                <a href="#gallery" class="w-full sm:w-auto border border-photonBorder text-photonInk px-8 py-4 text-[11px] uppercase tracking-[0.25em] font-semibold hover:border-photonGold transition-all">
-                    Explore Platform
-                </a>
+            <!-- Left Hero Content -->
+            <div class="lg:col-span-7 text-left space-y-6" data-aos="fade-right" data-aos-duration="1000">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 bg-photonGold/10 border border-photonGold/20 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-photonGold animate-pulse"></span>
+                    <span class="text-photonGold uppercase tracking-[0.25em] text-[10px] font-bold">Your Academic Success Partner</span>
+                </div>
+                
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.1] text-photonInk tracking-tight">
+                    Turning Ideas Into <br />
+                    <span class="italic font-normal gold-ink-text">Landmark Studies.</span>
+                </h1>
+
+                <div class="font-serif italic text-photonGold text-lg sm:text-xl lg:text-2xl h-8">
+                    <span id="typing-text"></span><span class="cursor">|</span>
+                </div>
+
+                <p class="text-photonMuted max-w-xl text-base sm:text-lg font-light leading-relaxed">
+                    We assist in structuring raw data, organizing research hypotheses, and refining complex ideas into high-impact academic output.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <button onclick="openLeadModal()" class="bg-photonInk text-white px-8 py-4 text-[11px] uppercase tracking-[0.25em] font-bold rounded-full hover:bg-photonGold transition-all shadow-xl shadow-photonInk/10 text-center">
+                        Submit Research Work
+                    </button>
+                    <button onclick="openPolicyModal()" class="border border-photonInk/20 text-photonInk px-8 py-4 text-[11px] uppercase tracking-[0.25em] font-bold rounded-full hover:border-photonGold hover:text-photonGold transition-all text-center">
+                        View Terms & Policy
+                    </button>
+                </div>
             </div>
+
+            <!-- Right Hero Interactive Showcase Images -->
+            <div class="lg:col-span-5 relative" data-aos="fade-left" data-aos-duration="1000">
+                <div class="relative w-full max-w-md mx-auto aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border-4 border-white animate-float-slow">
+                    <img src="WhatsApp Image 2026-07-27 at 13.27.55.jpeg" alt="Academic Excellence Showcase" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-photonInk/60 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6 text-white">
+                        <span class="text-[9px] uppercase tracking-widest font-bold text-photonGold block mb-1">Academic Research</span>
+                        <p class="font-serif italic text-lg leading-tight">Structured synthesized analysis for scholars worldwide.</p>
+                    </div>
+                </div>
+
+                <!-- Floating Accent Card with Second Image -->
+                <div class="absolute -bottom-6 -left-6 w-40 sm:w-52 aspect-square rounded-xl overflow-hidden shadow-xl border-4 border-white hidden sm:block animate-float-reverse">
+                    <img src="WhatsApp Image 2026-07-27 at 13.27.54.jpeg" alt="Research Analysis" class="w-full h-full object-cover">
+                </div>
+            </div>
+
         </div>
     </header>
 
-    <!-- Value Ribbon -->
-    <section class="py-8 border-y border-photonBorder bg-white">
+    <!-- VALUES SECTION -->
+    <section class="py-10 border-y border-gray-200/80 bg-white">
         <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-around items-center gap-6 text-center px-6" data-aos="fade-up">
             <div class="group py-2">
-                <p class="font-serif text-2xl text-photonInk italic">Clarity</p>
-                <span class="text-photonMuted text-[10px] tracking-widest uppercase">Empirical Logic</span>
+                <p class="font-serif text-2xl italic font-semibold text-photonInk">Clarity</p>
+                <span class="text-photonMuted text-xs tracking-wider font-light">Unambiguous Logical Flow</span>
             </div>
-            <div class="w-px h-8 bg-photonBorder hidden md:block"></div>
+            <div class="w-12 h-px md:w-px md:h-10 bg-gray-200"></div>
             <div class="group py-2">
-                <p class="font-serif text-2xl text-photonInk italic">Integrity</p>
-                <span class="text-photonMuted text-[10px] tracking-widest uppercase">Peer-Verified Truth</span>
+                <p class="font-serif text-2xl italic font-semibold text-photonInk">Integrity</p>
+                <span class="text-photonMuted text-xs tracking-wider font-light">Zero Hallucination Protocol</span>
             </div>
-            <div class="w-px h-8 bg-photonBorder hidden md:block"></div>
+            <div class="w-12 h-px md:w-px md:h-10 bg-gray-200"></div>
             <div class="group py-2">
-                <p class="font-serif text-2xl text-photonInk italic">Excellence</p>
-                <span class="text-photonMuted text-[10px] tracking-widest uppercase">Scholarly Precision</span>
+                <p class="font-serif text-2xl italic font-semibold text-photonInk">Excellence</p>
+                <span class="text-photonMuted text-xs tracking-wider font-light">World-Class Academic Tone</span>
             </div>
         </div>
     </section>
 
-    <!-- Mission Section -->
-    <section id="mission" class="py-20 px-6 lg:px-16">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center" data-aos="fade-up">
-            <div class="space-y-4">
-                <span class="text-photonGold text-[11px] uppercase tracking-[0.3em] font-bold">Our Goal</span>
-                <h3 class="font-serif text-3xl md:text-5xl font-normal text-photonInk leading-tight">
-                    Smart tools built for high-level academic research.
-                </h3>
+    <!-- MISSION & THIRD IMAGE SECTION -->
+    <section id="mission" class="py-20 px-6 lg:px-16 bg-photonWhite">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-6 space-y-6" data-aos="fade-right">
+                <span class="text-photonGold text-[11px] uppercase tracking-widest font-bold italic">Our Goal</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-normal leading-tight text-photonInk">
+                    Smart tools for high-level research synthesis.
+                </h2>
+                <div class="text-photonMuted space-y-4 text-base sm:text-lg font-light leading-relaxed">
+                    <p>We work as your digital research assistant, helping you organize data, identify gaps in existing literature, and refine your arguments.</p>
+                    <p>From organizing your primary datasets to polishing your final draft, we ensure your work is clear, professional, and powerful.</p>
+                </div>
             </div>
-            <div class="text-photonMuted space-y-4 text-base md:text-lg font-light lg:border-l lg:border-photonBorder lg:pl-10">
-                <p>We work as your digital research assistant, helping you think deeper, structure logically, and synthesize clearly.</p>
-                <p>From organizing raw thesis data to polishing final drafts, we ensure your intellectual contributions meet rigorous global standards.</p>
+
+            <div class="lg:col-span-6" data-aos="fade-left">
+                <div class="editorial-card p-3 rounded-2xl overflow-hidden shadow-lg">
+                    <img src="WhatsApp Image 2026-07-27 at 13.27.54 (1).jpeg" alt="Research Methodology" class="w-full h-80 sm:h-96 object-cover rounded-xl">
+                </div>
             </div>
+
         </div>
     </section>
 
-    <!-- Showcase Image Gallery -->
-    <section id="gallery" class="py-20 px-6 lg:px-16 bg-white border-y border-photonBorder">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-14" data-aos="fade-up">
-                <span class="text-photonGold text-[11px] uppercase tracking-[0.3em] font-bold">Visual Identity</span>
-                <h3 class="font-serif text-3xl md:text-4xl text-photonInk mt-2">Platform Showcase</h3>
-                <p class="text-photonMuted text-sm mt-3">A preview of our research infrastructure, intellectual vault, and digital environment.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="editorial-card rounded-sm overflow-hidden group" data-aos="fade-up">
-                    <div class="h-64 overflow-hidden bg-photonBone">
-                        <img src="WhatsApp Image 2026-07-27 at 13.27.55.jpeg" alt="Photon Ink Platform Feature 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-5">
-                        <h4 class="font-serif text-lg text-photonInk font-semibold">Intelligence Hub</h4>
-                        <p class="text-photonMuted text-xs mt-1">Structured data synthesis and research mapping.</p>
-                    </div>
-                </div>
-
-                <div class="editorial-card rounded-sm overflow-hidden group" data-aos="fade-up" data-aos-delay="100">
-                    <div class="h-64 overflow-hidden bg-photonBone">
-                        <img src="WhatsApp Image 2026-07-27 at 13.27.54.jpeg" alt="Photon Ink Platform Feature 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-5">
-                        <h4 class="font-serif text-lg text-photonInk font-semibold">Editorial Bone UI</h4>
-                        <p class="text-photonMuted text-xs mt-1">Clean, distraction-free scholarly interface.</p>
-                    </div>
-                </div>
-
-                <div class="editorial-card rounded-sm overflow-hidden group" data-aos="fade-up" data-aos-delay="200">
-                    <div class="h-64 overflow-hidden bg-photonBone">
-                        <img src="WhatsApp Image 2026-07-27 at 13.27.54 (1).jpeg" alt="Photon Ink Platform Feature 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-5">
-                        <h4 class="font-serif text-lg text-photonInk font-semibold">Logic Engine</h4>
-                        <p class="text-photonMuted text-xs mt-1">PEEL+ protocol and argument structure alignment.</p>
-                    </div>
-                </div>
-
-                <div class="editorial-card rounded-sm overflow-hidden group" data-aos="fade-up" data-aos-delay="300">
-                    <div class="h-64 overflow-hidden bg-photonBone">
-                        <img src="WhatsApp Image 2026-07-27 at 13.27.53.jpeg" alt="Photon Ink Platform Feature 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-5">
-                        <h4 class="font-serif text-lg text-photonInk font-semibold">Publication Vault</h4>
-                        <p class="text-photonMuted text-xs mt-1">High-impact academic discourse formatting.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Founder Section -->
-    <section id="founder" class="py-20 px-6 lg:px-16">
-        <div class="max-w-5xl mx-auto editorial-card p-8 md:p-16 rounded-sm flex flex-col md:flex-row items-center gap-10" data-aos="zoom-in">
+    <!-- FOUNDER SECTION -->
+    <section id="founder" class="py-20 px-6 lg:px-16 relative bg-white">
+        <div class="max-w-5xl mx-auto editorial-card p-8 md:p-16 rounded-3xl flex flex-col md:flex-row items-center gap-10" data-aos="zoom-in">
             <div class="relative flex-shrink-0">
-                <div class="w-44 h-44 md:w-56 md:h-56 rounded-full border-2 border-photonGold p-1 overflow-hidden shadow-md">
-                    <img src="WhatsApp Image 2026-04-09 at 18.25.02.jpeg" alt="Moses Omuya Jonathan" class="w-full h-full object-cover rounded-full">
+                <div class="w-44 h-44 md:w-56 md:h-56 rounded-full border-4 border-photonGold/20 overflow-hidden shadow-xl">
+                    <img src="WhatsApp Image 2026-04-09 at 18.25.02.jpeg" alt="Moses Omuya Jonathan" class="w-full h-full object-cover">
                 </div>
-                <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-photonInk text-white px-5 py-1.5 text-[9px] uppercase font-bold tracking-widest whitespace-nowrap rounded-sm">
+                <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-photonInk text-white px-5 py-1.5 rounded-full text-[9px] uppercase font-bold tracking-widest whitespace-nowrap shadow-md">
                     Founder & CEO
                 </div>
             </div>
 
-            <div class="text-center md:text-left flex-grow">
-                <span class="text-photonGold text-xs uppercase tracking-widest font-bold block mb-3">Leadership Perspective</span>
-                <blockquote class="font-serif text-xl md:text-2xl italic font-normal text-photonInk leading-snug mb-6">
-                    "The challenge is no longer just finding data, but articulating its significance. We help you bridge that gap with speed and scholarly precision."
+            <div class="text-center md:text-left flex-grow space-y-4">
+                <h3 class="text-photonGold text-xs uppercase tracking-widest font-bold">A Word From The Founder</h3>
+                <blockquote class="font-serif text-2xl md:text-3xl italic font-normal text-photonInk leading-snug">
+                    "The challenge is no longer just finding data, but articulating its significance. We help you bridge that gap with the speed of silicon and the precision of a scholar."
                 </blockquote>
-                <div class="space-y-1">
-                    <p class="text-photonInk font-semibold text-lg">Moses Omuya Jonathan</p>
-                    <a href="team.html" class="text-photonGold text-xs font-semibold tracking-wider hover:underline inline-block mt-1">
+                <div>
+                    <p class="text-photonInk font-bold text-lg">Moses Omuya Jonathan</p>
+                    <a href="team.html" class="text-photonGold text-xs uppercase tracking-widest font-semibold hover:underline mt-1 inline-block">
                         Meet the Full Team →
                     </a>
                 </div>
@@ -268,119 +261,174 @@
         </div>
     </section>
 
-    <!-- What We Do Pillars -->
+    <!-- WHAT WE DO / FOURTH IMAGE SECTION -->
     <section id="pillars" class="py-20 px-6 lg:px-16 max-w-7xl mx-auto">
-        <div class="text-center max-w-xl mx-auto mb-14">
-            <span class="text-photonGold text-[11px] uppercase tracking-[0.3em] font-bold">Capabilities</span>
-            <h3 class="font-serif text-3xl md:text-4xl text-photonInk mt-2">How We Help You</h3>
+        <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+            <h3 class="text-photonGold text-[11px] uppercase tracking-[0.4em] font-bold mb-3">How We Help You</h3>
+            <h2 class="font-serif text-3xl sm:text-4xl text-photonInk">World-Class Academic Support</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            <div class="editorial-card p-8 rounded-sm" data-aos="fade-up">
-                <h4 class="font-serif text-xl mb-3 text-photonInk font-semibold">Logical Thinking</h4>
-                <p class="text-photonMuted text-sm font-light leading-relaxed">We help you construct strong, empirical arguments that stand up to rigorous peer examination.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-center">
+            
+            <div class="editorial-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-12 h-12 rounded-xl bg-photonGold/10 flex items-center justify-center text-photonGold font-serif font-bold text-xl mb-6">01</div>
+                <h4 class="font-serif text-2xl mb-3 text-photonInk font-semibold">Logical Thinking</h4>
+                <p class="text-photonMuted text-sm leading-relaxed font-light">We help you build strong, clear arguments that stand up to institutional review and academic scrutiny.</p>
             </div>
-            <div class="editorial-card p-8 rounded-sm" data-aos="fade-up" data-aos-delay="100">
-                <h4 class="font-serif text-xl mb-3 text-photonInk font-semibold">Smart Synthesis</h4>
-                <p class="text-photonMuted text-sm font-light leading-relaxed">We weave disparate datasets, research notes, and primary sources into a cohesive narrative.</p>
+
+            <!-- Featured Middle Card with Fourth Image -->
+            <div class="editorial-card p-4 rounded-2xl relative overflow-hidden group border-2 border-photonGold" data-aos="fade-up" data-aos-delay="200">
+                <div class="h-64 rounded-xl overflow-hidden mb-6 relative">
+                    <img src="WhatsApp Image 2026-07-27 at 13.27.53.jpeg" alt="Smart Data Synthesis" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-photonInk/20"></div>
+                </div>
+                <div class="p-4">
+                    <h4 class="font-serif text-2xl mb-2 text-photonInk font-semibold">Smart Synthesis</h4>
+                    <p class="text-photonMuted text-sm leading-relaxed font-light">We combine fragmented data into a cohesive, articulate research narrative.</p>
+                </div>
             </div>
-            <div class="editorial-card p-8 rounded-sm" data-aos="fade-up" data-aos-delay="200">
-                <h4 class="font-serif text-xl mb-3 text-photonInk font-semibold">Professional Writing</h4>
-                <p class="text-photonMuted text-sm font-light leading-relaxed">We polish technical and scientific prose to meet the high standards of international university presses.</p>
+
+            <div class="editorial-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-12 h-12 rounded-xl bg-photonGold/10 flex items-center justify-center text-photonGold font-serif font-bold text-xl mb-6">03</div>
+                <h4 class="font-serif text-2xl mb-3 text-photonInk font-semibold">Professional Writing</h4>
+                <p class="text-photonMuted text-sm leading-relaxed font-light">We polish technical writing to adhere strictly to international journal formatting standards.</p>
             </div>
-            <div class="editorial-card p-8 rounded-sm" data-aos="fade-up" data-aos-delay="300">
-                <h4 class="font-serif text-xl mb-3 text-photonInk font-semibold">Rigorous Auditing</h4>
-                <p class="text-photonMuted text-sm font-light leading-relaxed">We identify gaps, logical fallacies, and unverified assumptions before submission.</p>
-            </div>
+
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="py-12 border-t border-photonBorder bg-white text-center px-6">
-        <a href="index.html" class="inline-block mb-6">
-            <img src="WhatsApp Image 2026-07-27 at 13.27.51.jpeg" alt="Photon Ink AI Logo" class="h-10 mx-auto rounded-sm object-contain">
-        </a>
-        <p class="text-[11px] uppercase tracking-[0.3em] text-photonMuted mb-2">
-            © 2026 Photon Ink AI. All Rights Reserved.
-        </p>
-        <p class="text-xs text-photonMuted italic">
-            Inquiries: <a href="mailto:support@photoninkai.com" class="text-photonGold font-medium hover:underline">support@photoninkai.com</a>
-        </p>
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-gray-200 bg-white text-center px-6">
+        <div class="max-w-4xl mx-auto space-y-6">
+            <a href="index.html" class="inline-flex items-center space-x-2">
+                <img src="WhatsApp Image 2026-07-27 at 13.27.51.jpeg" alt="Photon Ink AI Logo" class="h-8 w-auto rounded-sm">
+                <span class="font-serif font-bold text-lg text-photonInk">Photon Ink AI</span>
+            </a>
+            <p class="text-[10px] uppercase tracking-[0.4em] text-photonMuted">
+                © 2026 Photon Ink Limited. All Rights Reserved.
+            </p>
+            <div class="flex justify-center space-x-6 text-xs text-photonMuted">
+                <button onclick="openPolicyModal()" class="hover:text-photonGold transition-all">Terms & Policy</button>
+                <a href="contact.html" class="hover:text-photonGold transition-all">Contact Support</a>
+            </div>
+        </div>
     </footer>
 
-    <!-- User Policy & Project Submission Modal -->
-    <div id="policyModal" class="fixed inset-0 bg-photonInk/60 backdrop-blur-sm z-[200] hidden flex items-center justify-center p-4">
-        <div class="bg-white max-w-lg w-full p-6 sm:p-8 rounded-sm border border-photonBorder shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <button onclick="closeModal()" class="absolute top-4 right-4 text-photonMuted hover:text-photonInk">
+    <!-- POP-UP MODAL 1: SIMULATED ADS LEAD FORM -->
+    <div id="leadModal" class="fixed inset-0 bg-photonInk/60 modal-blur z-[200] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-8 relative shadow-2xl border border-gray-100 space-y-6 transform transition-all duration-300" data-aos="zoom-in">
+            <!-- Close Button -->
+            <button onclick="closeLeadModal()" class="absolute top-5 right-5 text-gray-400 hover:text-photonInk p-2 rounded-full transition-all">
                 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
-            
-            <h3 class="font-serif text-2xl text-photonInk font-semibold mb-2">Platform Terms & Policy</h3>
-            <p class="text-xs text-photonMuted mb-4">Please review and accept our research protocol policies before submitting your project.</p>
-            
-            <div class="bg-photonBone p-4 rounded-sm border border-photonBorder text-xs text-photonMuted space-y-3 mb-6 max-h-48 overflow-y-auto">
-                <p><strong>1. Academic Integrity Policy:</strong> Photon Ink AI operates strictly as an academic research assistant. Users retain full responsibility for verifying all data sources and final outputs.</p>
-                <p><strong>2. Data Privacy:</strong> Raw thesis notes and uploaded data are processed securely and never shared or used to train public foundational models without consent.</p>
-                <p><strong>3. Citation Verification:</strong> Unverified citations will be flagged with placeholder tags <code>[MISSING DATA]</code> to preserve research truth.</p>
+
+            <div class="text-center space-y-2">
+                <span class="text-[9px] uppercase tracking-[0.3em] font-bold text-photonGold bg-photonGold/10 px-3 py-1 rounded-full">Accelerate Your Research</span>
+                <h3 class="font-serif text-3xl font-normal text-photonInk">Submit Your Research Brief</h3>
+                <p class="text-xs text-photonMuted font-light">Ready to transform your thesis, journal article, or project idea into a landmark study?</p>
             </div>
 
-            <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+            <form onsubmit="handleLeadSubmit(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs uppercase font-semibold text-photonInk mb-1">Full Name</label>
-                    <input type="text" required placeholder="e.g. Dr. Alex Morgan" class="w-full p-3 border border-photonBorder rounded-sm text-sm focus:outline-none focus:border-photonGold bg-photonBone">
-                </div>
-                <div>
-                    <label class="block text-xs uppercase font-semibold text-photonInk mb-1">Email Address</label>
-                    <input type="email" required placeholder="alex@university.edu" class="w-full p-3 border border-photonBorder rounded-sm text-sm focus:outline-none focus:border-photonGold bg-photonBone">
+                    <label class="block text-[10px] uppercase tracking-wider font-semibold text-photonInk mb-1">Full Name</label>
+                    <input type="text" required placeholder="Dr. / Mr. / Ms. Full Name" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-photonGold transition-all">
                 </div>
 
-                <div class="flex items-start space-x-3 pt-2">
-                    <input type="checkbox" id="policyCheck" required class="mt-1 accent-photonGold h-4 w-4 rounded border-photonBorder">
-                    <label for="policyCheck" class="text-xs text-photonMuted">
-                        I have read and agree to the <span class="text-photonInk font-semibold">Terms of Service</span> and <span class="text-photonInk font-semibold">Academic Integrity Policy</span>.
-                    </label>
+                <div>
+                    <label class="block text-[10px] uppercase tracking-wider font-semibold text-photonInk mb-1">Email Address</label>
+                    <input type="email" required placeholder="your.email@university.edu" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-photonGold transition-all">
                 </div>
 
-                <button type="submit" class="w-full bg-photonGold text-white py-3 text-xs uppercase tracking-widest font-bold hover:bg-photonGoldHover transition-all rounded-sm mt-4">
-                    Proceed to Project Submission
-                </button>
+                <div>
+                    <label class="block text-[10px] uppercase tracking-wider font-semibold text-photonInk mb-1">Research Field / Topic Brief</label>
+                    <textarea rows="3" required placeholder="Briefly describe your project or raw data setup..." class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-photonGold transition-all"></textarea>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-4 bg-photonGold text-white text-xs uppercase tracking-[0.2em] font-bold rounded-xl hover:bg-photonInk transition-all shadow-lg">
+                        Submit Brief For Review
+                    </button>
+                </div>
             </form>
         </div>
     </div>
 
-    <!-- Scripts -->
+    <!-- POP-UP MODAL 2: TERMS & POLICY MODAL (PHOTON INK LIMITED) -->
+    <div id="policyModal" class="fixed inset-0 bg-photonInk/60 modal-blur z-[200] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl border border-gray-100 max-h-[90vh] flex flex-col">
+            <!-- Close Button -->
+            <button onclick="closePolicyModal()" class="absolute top-5 right-5 text-gray-400 hover:text-photonInk p-2 rounded-full transition-all">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div class="text-left space-y-1 pb-4 border-b border-gray-100">
+                <span class="text-[9px] uppercase tracking-[0.3em] font-bold text-photonGold">Official Terms of Service</span>
+                <h3 class="font-serif text-2xl font-semibold text-photonInk">Photon Ink Limited Policy</h3>
+            </div>
+
+            <!-- Policy Text Scrollable Area -->
+            <div class="overflow-y-auto space-y-5 text-xs text-photonMuted font-light pr-2 my-4 leading-relaxed">
+                <p class="font-medium text-photonInk">By engaging the services of Photon Ink Limited, you ("the Client") agree to be bound by the following Terms and Conditions. Please read these carefully before proceeding with any service request.</p>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-photonInk text-sm">1. Service Engagement and Payment</h4>
+                    <p>• <strong>Payment Requirement:</strong> All service fees must be paid in full or via an agreed-upon partial payment plan before any work commences. Work will not be initiated until the required payment has been confirmed by Photon Ink Limited.</p>
+                    <p>• <strong>Non-Refundable Policy:</strong> All payments made to Photon Ink Limited are strictly non-refundable. By processing payment, the Client acknowledges that Photon Ink Limited incurs immediate resource costs, including administrative time and intellectual labor, upon the commencement of a project.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-photonInk text-sm">2. Project Scope and Modifications</h4>
+                    <p>• <strong>Minor Adjustments:</strong> We are happy to accommodate minor edits, clarifications, or adjustments that fall within the original scope of the research project at no additional cost to the Client.</p>
+                    <p>• <strong>Significant Modifications:</strong> Photon Ink Limited reserves the sole right to determine whether a requested change constitutes a "Significant Modification." Any change in research topic or structural methodology that necessitates a substantial restart will attract additional fees.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-photonInk text-sm">3. Corrections and Revisions</h4>
+                    <p>• <strong>Revision Process:</strong> Clients are encouraged to reach out regarding necessary corrections or guidance to ensure the output aligns with original agreed goals.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-photonInk text-sm">4. Intellectual Property and Confidentiality</h4>
+                    <p>• <strong>Confidentiality:</strong> Photon Ink Limited guarantees strict confidentiality of all client research data and personal information.</p>
+                    <p>• <strong>Ownership:</strong> Upon full payment, the Client retains rights to the final output rendered.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-photonInk text-sm">5. Limitation of Liability</h4>
+                    <p>• Final submission, review, and application of research remain the sole responsibility of the Client.</p>
+                </div>
+            </div>
+
+            <!-- Agreement Action -->
+            <div class="pt-4 border-t border-gray-100 flex flex-col sm:flex-row gap-3 items-center justify-between">
+                <p class="text-[10px] text-photonMuted italic">By accepting, you confirm you have read & agreed to these terms.</p>
+                <button onclick="acceptPolicyAndProceed()" class="w-full sm:w-auto px-6 py-3 bg-photonInk text-white text-xs uppercase tracking-widest font-bold rounded-xl hover:bg-photonGold transition-all">
+                    I Agree & Continue
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({ once: true });
+        AOS.init({ once: true, duration: 800 });
 
         // Mobile Menu Toggle
         function toggleMenu() {
             document.body.classList.toggle('menu-open');
             const menuIcon = document.getElementById('menu-icon');
             const isOpen = document.body.classList.contains('menu-open');
-            
             menuIcon.innerHTML = isOpen 
                 ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' 
                 : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/>';
         }
 
-        // Modal Controls
-        function openModal() {
-            document.getElementById('policyModal').classList.remove('hidden');
-        }
-        function closeModal() {
-            document.getElementById('policyModal').classList.add('hidden');
-        }
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            alert('Policy accepted! Redirecting to project intake page...');
-            closeModal();
-            window.location.href = 'book.html';
-        }
-
-        // Typewriter Effect
+        // Typing Effect
         const textElement = document.getElementById('typing-text');
         const phrases = [
             "Synthesizing high-level data...",
@@ -389,9 +437,7 @@
             "Bridging methodology and insight...",
             "Crafting scholarly impact..."
         ];
-        let phraseIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
+        let phraseIndex = 0, charIndex = 0, isDeleting = false;
 
         function type() {
             const currentPhrase = phrases[phraseIndex];
@@ -415,6 +461,40 @@
             }
         }
         document.addEventListener('DOMContentLoaded', type);
+
+        // Modal Controllers
+        function openLeadModal() {
+            document.getElementById('leadModal').classList.remove('hidden');
+        }
+        function closeLeadModal() {
+            document.getElementById('leadModal').classList.add('hidden');
+        }
+
+        function openPolicyModal() {
+            document.getElementById('policyModal').classList.remove('hidden');
+        }
+        function closePolicyModal() {
+            document.getElementById('policyModal').classList.add('hidden');
+        }
+
+        function acceptPolicyAndProceed() {
+            closePolicyModal();
+            openLeadModal();
+        }
+
+        function handleLeadSubmit(event) {
+            event.preventDefault();
+            alert("Thank you! Your research brief has been submitted. Our team will contact you shortly.");
+            closeLeadModal();
+        }
+
+        // Auto Pop-up Lead Modal after 6 seconds for exploratory users
+        setTimeout(() => {
+            if (!sessionStorage.getItem('leadModalShown')) {
+                openLeadModal();
+                sessionStorage.setItem('leadModalShown', 'true');
+            }
+        }, 6000);
     </script>
 </body>
 </html>
