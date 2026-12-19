@@ -3,98 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Leadership | Photon Ink AI</title>
-    
-    <link rel="icon" type="image/png" href="WhatsApp_Image_2026-04-09_at_15.43.28-removebg-preview.png">
-    
+    <title>Our Leadership | Photon Intelligence</title>
+
+    <!-- Brand Favicon -->
+    <link rel="icon" type="image/png" href="PHOTON INTELLEGENCE LOGO Black.png">
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: { photonNavy: '#0A192F', photonGold: '#D4AF37', photonDeep: '#060E1A', photonAccent: '#112240' },
-                    fontFamily: { serif: ['"Playfair Display"', 'serif'], sans: ['Inter', 'sans-serif'] }
+                    colors: {
+                        photonWhite: '#FFFFFF',
+                        photonIce: '#E3F3FD',
+                        photonNavy: '#071E54',
+                        photonBlue: '#019EEF',
+                        royalBlue: '#0A6BE0',
+                        photonSky: '#7CCBFA',
+                        academyAmber: '#FEBC02',
+                        photonMuted: '#475569',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
                 }
             }
         }
     </script>
+
     <style>
-        body { background-color: #0A192F; overflow-x: hidden; }
-        .glass-profile {
-            background: rgba(17, 34, 64, 0.3);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(212, 175, 55, 0.1);
-            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        html { scroll-behavior: smooth; }
+        body { background-color: #FFFFFF; color: #071E54; overflow-x: hidden; }
+
+        .profile-card {
+            background: #FFFFFF;
+            border: 1px solid #E3F3FD;
+            box-shadow: 0 12px 30px -12px rgba(7, 30, 84, 0.08);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .glass-profile:hover {
-            border-color: rgba(212, 175, 55, 0.3);
-            background: rgba(17, 34, 64, 0.5);
-            transform: translateY(-5px);
+        .profile-card:hover {
+            border-color: #019EEF;
+            box-shadow: 0 22px 44px -16px rgba(10, 107, 224, 0.16);
+            transform: translateY(-4px);
         }
+
         .profile-details {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.8s ease;
+            transition: max-height 0.7s ease, opacity 0.5s ease;
+            opacity: 0;
         }
         .profile-card.expanded .profile-details {
             max-height: 1500px;
+            opacity: 1;
         }
+
         .read-more-btn {
-            color: #D4AF37;
-            font-size: 10px;
+            color: #0A6BE0;
+            font-size: 11px;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.3em;
+            letter-spacing: 0.22em;
             cursor: pointer;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 2px solid #E3F3FD;
             padding-bottom: 4px;
             transition: all 0.3s ease;
         }
-        /* Specific fix for Christian's Image */
+        .read-more-btn:hover {
+            color: #019EEF;
+            border-bottom-color: #019EEF;
+        }
+
+        /* Specific framing fix for Christian's photo */
         .fit-head {
             object-position: top !important;
         }
     </style>
 </head>
-<body class="text-white font-sans selection:bg-photonGold selection:text-photonNavy">
+<body class="font-sans selection:bg-photonBlue selection:text-white">
 
-    <nav class="p-6 border-b border-white/5 flex justify-between items-center bg-photonNavy/80 backdrop-blur-md sticky top-0 z-50">
-        <a href="index.html">
-            <img src="WhatsApp_Image_2026-04-09_at_15.43.28-removebg-preview.png" alt="Logo" class="h-8 lg:h-10">
+    <!-- NAVIGATION BAR -->
+    <nav class="flex justify-between items-center p-4 lg:px-16 border-b border-photonIce sticky top-0 bg-photonWhite/95 backdrop-blur-md z-50">
+        <a href="index.html" class="flex items-center space-x-3">
+            <img src="PHOTON INTELLEGENCE LOGO Black.png" alt="Photon Intelligence Logo" class="h-10 w-auto lg:h-12 object-contain">
+            <div class="leading-tight">
+                <span class="font-sans font-bold text-base lg:text-lg tracking-tight text-photonNavy block">Photon Intelligence</span>
+                <span class="text-[9px] uppercase tracking-[0.22em] text-royalBlue font-semibold block">Photon Ink Limited</span>
+            </div>
         </a>
-        <a href="index.html" class="text-[10px] uppercase tracking-widest text-photonGold hover:text-white transition-all">← Home</a>
+
+        <a href="index.html" class="text-[11px] uppercase tracking-[0.2em] font-semibold text-photonNavy hover:text-photonBlue transition-all flex items-center gap-1.5">
+            <span>←</span> Home
+        </a>
     </nav>
 
-    <main class="max-w-6xl mx-auto px-6 py-20 lg:py-32">
-        <header class="text-center mb-28" data-aos="fade-up">
-            <h2 class="text-photonGold uppercase tracking-[0.5em] text-[10px] mb-4 font-bold">The Leadership</h2>
-            <h1 class="font-serif text-5xl md:text-7xl font-light mb-6">The People Behind the Fellow</h1>
-            <p class="text-slate-400 font-light max-w-2xl mx-auto text-lg leading-relaxed">
-                A team of experts dedicated to helping you turn your big ideas into world-class work.
+    <!-- MAIN CONTENT -->
+    <main class="max-w-6xl mx-auto px-6 py-16 lg:py-24">
+        <header class="text-center mb-20" data-aos="fade-up">
+            <span class="inline-block px-3.5 py-1.5 rounded-full bg-photonIce border border-photonSky/50 text-photonNavy uppercase tracking-[0.25em] text-[10px] font-bold mb-5">
+                The Leadership
+            </span>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-photonNavy mb-5 leading-tight">
+                The People Behind the Ecosystem
+            </h1>
+            <p class="text-photonMuted font-normal max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
+                A dedicated leadership team building accessible software, educational ecosystems, scientific tools, and mentorship platforms powered by Photon Intelligence.
             </p>
         </header>
 
-        <div class="space-y-12">
+        <div class="space-y-10">
 
-            <section class="profile-card glass-profile p-8 md:p-12 rounded-sm" data-aos="fade-up">
-                <div class="flex flex-col md:flex-row items-center gap-10">
-                    <img src="WhatsApp Image 2026-04-09 at 18.25.02.jpeg" alt="Jonathan Omuya Moses" class="w-48 h-48 md:w-56 md:h-56 rounded-full object-cover border border-photonGold/20 shadow-2xl">
-                    <div class="text-center md:text-left">
-                        <h3 class="text-photonGold uppercase tracking-[0.3em] text-[10px] font-bold mb-2">Founder and CEO</h3>
-                        <h2 class="font-serif text-3xl md:text-5xl font-light mb-4">Jonathan Omuya Moses</h2>
-                        <p class="text-slate-300 font-light leading-relaxed max-w-xl">
-                            A forward-thinking leader who is changing how we use AI in research—turning it from a simple tool into a smart partner for academic success.
+            <!-- FOUNDER CARD -->
+            <section class="profile-card p-8 md:p-12 rounded-3xl" data-aos="fade-up">
+                <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                    <div class="relative flex-shrink-0">
+                        <img src="WhatsApp Image 2026-04-09 at 18.25.02.jpeg" alt="Jonathan Omuya Moses" class="w-44 h-44 md:w-56 md:h-56 rounded-full object-cover border-4 border-photonIce shadow-xl">
+                    </div>
+
+                    <div class="text-center md:text-left flex-grow">
+                        <span class="inline-block px-3 py-1 rounded-full bg-academyAmber/20 text-photonNavy uppercase tracking-[0.2em] text-[10px] font-bold mb-3">
+                            Founder &amp; CEO
+                        </span>
+                        <h2 class="font-serif text-3xl md:text-5xl font-semibold text-photonNavy mb-4">
+                            Jonathan Omuya Moses
+                        </h2>
+                        <p class="text-photonMuted font-normal leading-relaxed max-w-xl mx-auto md:mx-0">
+                            A forward-thinking leader building Photon Intelligence—uniting learning, exam mastery, scientific research workflows, and human development into practical, everyday systems.
                         </p>
-                        <div class="mt-8">
-                            <span class="read-more-btn" onclick="toggleProfile(this)">Read Full Story</span>
-                            <div class="profile-details mt-8 space-y-6 text-slate-400 text-sm md:text-base font-light">
-                                <p>Moses has a background that mixes business, finance, and design. He used all that experience to build Photon Ink AI, a place where raw information is turned into clear, powerful writing.</p>
-                                <p>His vision was to create a "Senior Research Fellow"—a smart digital assistant that can help with anything from school projects to complex PhD research.</p>
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-white/5">
-                                    <p><b class="text-photonGold">His Mission:</b> Helping researchers and students everywhere by removing the stress of technical writing.</p>
-                                    <p><b class="text-photonGold">Our Standard:</b> Making sure every piece of work is honest, accurate, and professional.</p>
+
+                        <div class="mt-7">
+                            <button type="button" class="read-more-btn bg-transparent border-0" onclick="toggleProfile(this, 'Read Full Story')">
+                                Read Full Story
+                            </button>
+                            <div class="profile-details mt-6 space-y-5 text-photonMuted text-sm md:text-base leading-relaxed">
+                                <p>
+                                    Moses brings together business, finance, and design experience to lead Photon Intelligence (legally registered as Photon Ink Limited), transforming complex knowledge into clear, accessible tools.
+                                </p>
+                                <p>
+                                    His vision bridges raw knowledge and real-world execution across every vertical: Photon Academy NG, Photon Exam Driller, Phydo, Audacity, and Photon Research &amp; Advisory.
+                                </p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5 border-t border-photonIce">
+                                    <p><b class="text-photonNavy">His Mission:</b> Removing friction from how people learn, conduct scientific research, and navigate life.</p>
+                                    <p><b class="text-photonNavy">Our Standard:</b> Combining rigorous technical engineering with genuine empathy for the people we serve.</p>
                                 </div>
                             </div>
                         </div>
@@ -102,53 +156,80 @@
                 </div>
             </section>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <section class="profile-card glass-profile p-8 md:p-10 rounded-sm" data-aos="fade-up" data-aos-delay="100">
+            <!-- OPERATIONS & PEOPLE CARDS -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                <!-- GENERAL MANAGER -->
+                <section class="profile-card p-8 md:p-10 rounded-3xl" data-aos="fade-up" data-aos-delay="100">
                     <div class="flex flex-col items-center text-center">
-                        <img src="WhatsApp Image 2026-04-09 at 18.26.42.jpeg" alt="Nathaniel Inikpi Sophia" class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover border border-photonGold/20 mb-6">
-                        <h3 class="text-photonGold uppercase tracking-[0.3em] text-[10px] font-bold mb-1">General Manager</h3>
-                        <h2 class="font-serif text-2xl md:text-3xl font-light mb-4">Nathaniel Inikpi Sophia</h2>
-                        <p class="text-slate-300 font-light text-sm leading-relaxed mb-6">
-                            Sophia makes sure everything runs smoothly, keeping our standards high while making our tools easy for everyone to use.
+                        <img src="WhatsApp Image 2026-04-09 at 18.26.42.jpeg" alt="Nathaniel Inikpi Sophia" class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover border-4 border-photonIce shadow-lg mb-6">
+                        <span class="inline-block px-3 py-1 rounded-full bg-photonIce text-royalBlue uppercase tracking-[0.2em] text-[10px] font-bold mb-2">
+                            General Manager
+                        </span>
+                        <h2 class="font-serif text-2xl md:text-3xl font-semibold text-photonNavy mb-3">
+                            Nathaniel Inikpi Sophia
+                        </h2>
+                        <p class="text-photonMuted text-sm leading-relaxed mb-6 max-w-md">
+                            Sophia keeps operations running smoothly, maintaining high delivery standards while ensuring every Photon Intelligence platform stays simple and accessible.
                         </p>
-                        <span class="read-more-btn" onclick="toggleProfile(this)">Read More</span>
-                        <div class="profile-details mt-6 text-slate-400 text-sm font-light space-y-4">
-                            <p>She bridges the gap between our technology and the people who use it. She is dedicated to making high-level research support available to students and researchers globally.</p>
-                            <p>Her focus is on reliability and making sure our AI behaves like a trusted partner in your academic journey.</p>
+                        <button type="button" class="read-more-btn bg-transparent border-0" onclick="toggleProfile(this, 'Read More')">
+                            Read More
+                        </button>
+                        <div class="profile-details mt-6 text-photonMuted text-sm leading-relaxed space-y-4">
+                            <p>She bridges the gap between our technology and the people who use it, helping make high-level research support and digital learning tools accessible to students and researchers globally.</p>
+                            <p>Her focus is on operational reliability so every user experiences Photon Intelligence as a trusted, responsive partner.</p>
                         </div>
                     </div>
                 </section>
 
-                <section class="profile-card glass-profile p-8 md:p-10 rounded-sm" data-aos="fade-up" data-aos-delay="200">
+                <!-- HR MANAGER -->
+                <section class="profile-card p-8 md:p-10 rounded-3xl" data-aos="fade-up" data-aos-delay="200">
                     <div class="flex flex-col items-center text-center">
-                        <img src="WhatsApp Image 2026-04-09 at 18.28.15.jpeg" alt="Christian Owotunse" class="fit-head w-32 h-32 md:w-40 md:h-40 rounded-full object-cover border border-photonGold/20 mb-6">
-                        <h3 class="text-photonGold uppercase tracking-[0.3em] text-[10px] font-bold mb-1">HR Manager</h3>
-                        <h2 class="font-serif text-2xl md:text-3xl font-light mb-4">Christian Owotunse</h2>
-                        <p class="text-slate-300 font-light text-sm leading-relaxed mb-6">
-                            Christian builds the team that powers the AI. He ensures that everyone working behind the scenes is an expert in their field.
+                        <img src="WhatsApp Image 2026-04-09 at 18.28.15.jpeg" alt="Christian Owotunse" class="fit-head w-32 h-32 md:w-40 md:h-40 rounded-full object-cover border-4 border-photonIce shadow-lg mb-6">
+                        <span class="inline-block px-3 py-1 rounded-full bg-photonIce text-royalBlue uppercase tracking-[0.2em] text-[10px] font-bold mb-2">
+                            HR Manager
+                        </span>
+                        <h2 class="font-serif text-2xl md:text-3xl font-semibold text-photonNavy mb-3">
+                            Christian Owotunse
+                        </h2>
+                        <p class="text-photonMuted text-sm leading-relaxed mb-6 max-w-md">
+                            Christian builds the team behind the ecosystem, ensuring every engineer, researcher, and coordinator brings excellence and integrity to the mission.
                         </p>
-                        <span class="read-more-btn" onclick="toggleProfile(this)">Read More</span>
-                        <div class="profile-details mt-6 text-slate-400 text-sm font-light space-y-4">
-                            <p>He focuses on finding top talent that understands both technology and education. He has built a culture of innovation and continuous learning at Photon Ink AI.</p>
-                            <p>His goal is to make sure our human team and our AI work together perfectly to give you the best possible results.</p>
+                        <button type="button" class="read-more-btn bg-transparent border-0" onclick="toggleProfile(this, 'Read More')">
+                            Read More
+                        </button>
+                        <div class="profile-details mt-6 text-photonMuted text-sm leading-relaxed space-y-4">
+                            <p>He focuses on identifying and nurturing talent that understands both technology and education, building a culture of innovation and continuous learning.</p>
+                            <p>His goal is to align our human team and our intelligent software so they work seamlessly together to deliver real impact.</p>
                         </div>
                     </div>
                 </section>
+
             </div>
         </div>
     </main>
 
-    <footer class="py-12 text-center border-t border-white/5 opacity-40 text-[10px] uppercase tracking-[0.5em]">
-        © 2026 Photon Ink AI | Built for Excellence
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-photonIce bg-photonIce/30 text-center px-6">
+        <div class="max-w-4xl mx-auto space-y-4">
+            <a href="index.html" class="inline-flex items-center space-x-3">
+                <img src="PHOTON INTELLEGENCE LOGO Black.png" alt="Photon Intelligence Logo" class="h-8 w-auto object-contain">
+                <span class="font-sans font-bold text-base text-photonNavy">Photon Intelligence</span>
+            </a>
+            <p class="text-[11px] uppercase tracking-[0.3em] text-photonMuted">
+                © 2026 Photon Ink Limited. All Rights Reserved.
+            </p>
+        </div>
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({ once: true });
-        function toggleProfile(btn) {
+        AOS.init({ once: true, duration: 750 });
+
+        function toggleProfile(btn, defaultLabel) {
             const card = btn.closest('.profile-card');
             card.classList.toggle('expanded');
-            btn.innerText = card.classList.contains('expanded') ? "Show Less" : "Read Full Story";
+            btn.innerText = card.classList.contains('expanded') ? 'Show Less' : defaultLabel;
         }
     </script>
 </body>
