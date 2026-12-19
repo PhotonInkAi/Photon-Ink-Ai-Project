@@ -3,64 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Message Received | Photon Ink AI</title>
-    
-    <link rel="icon" type="image/png" href="WhatsApp_Image_2026-04-09_at_15.43.28-removebg-preview.png">
-    
+    <title>Message Received | Photon Intelligence</title>
+
+    <!-- Brand Favicon -->
+    <link rel="icon" type="image/png" href="PHOTON INTELLEGENCE LOGO Black.png">
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: { 
-                        photonNavy: '#0A192F', 
-                        photonGold: '#D4AF37',
-                        photonDeep: '#060E1A' 
+                    colors: {
+                        photonWhite: '#FFFFFF',
+                        photonIce: '#E3F3FD',
+                        photonNavy: '#071E54',
+                        photonBlue: '#019EEF',
+                        royalBlue: '#0A6BE0',
+                        photonSky: '#7CCBFA',
+                        academyAmber: '#FEBC02',
+                        photonMuted: '#475569',
                     },
-                    fontFamily: { 
+                    fontFamily: {
                         serif: ['"Playfair Display"', 'serif'],
-                        sans: ['Inter', 'sans-serif']
+                        sans: ['Inter', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
     <style>
-        body { background-color: #0A192F; }
+        html { scroll-behavior: smooth; }
+        body { background-color: #FFFFFF; color: #071E54; overflow-x: hidden; }
+
         .success-card {
-            background: rgba(6, 14, 26, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(212, 175, 55, 0.15);
+            background: #FFFFFF;
+            border: 1px solid #E3F3FD;
+            box-shadow: 0 20px 48px -18px rgba(7, 30, 84, 0.14);
         }
     </style>
 </head>
-<body class="text-white flex items-center justify-center min-h-screen p-6 font-sans overflow-hidden">
+<body class="flex flex-col min-h-screen font-sans selection:bg-photonBlue selection:text-white">
 
-    <div class="max-w-xl text-center p-12 md:p-20 success-card rounded-sm shadow-2xl" data-aos="zoom-in" data-aos-duration="1000">
-        
-        <div class="w-16 h-16 border border-photonGold/40 rounded-full flex items-center justify-center mx-auto mb-10 transition-transform hover:scale-110 duration-500">
-            <svg class="w-8 h-8 text-photonGold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-            </svg>
-        </div>
-        
-        <h1 class="font-serif text-3xl md:text-5xl italic mb-6 text-white tracking-tight">We’ve got your message!</h1>
-        
-        <p class="text-slate-400 font-light leading-relaxed mb-12 text-base md:text-lg">
-            Thank you for reaching out. We’ve received your details and our team is already looking through your request. We'll get back to you via email very soon to talk about how we can work together.
-        </p>
-        
-        <a href="index.html" class="inline-block text-[10px] uppercase tracking-[0.5em] text-photonGold border-b border-photonGold/20 pb-2 hover:text-white hover:border-white transition-all duration-500 font-bold">
-            Return to Homepage
+    <!-- NAVIGATION BAR -->
+    <nav class="flex justify-between items-center p-4 lg:px-16 border-b border-photonIce bg-photonWhite/95 backdrop-blur-md">
+        <a href="index.html" class="flex items-center space-x-3">
+            <img src="PHOTON INTELLEGENCE LOGO Black.png" alt="Photon Intelligence Logo" class="h-9 w-auto lg:h-11 object-contain">
+            <div class="leading-tight">
+                <span class="font-sans font-bold text-base lg:text-lg tracking-tight text-photonNavy block">Photon Intelligence</span>
+                <span class="text-[9px] uppercase tracking-[0.22em] text-royalBlue font-semibold block">Photon Ink Limited</span>
+            </div>
         </a>
-    </div>
+
+        <a href="index.html" class="text-[11px] uppercase tracking-[0.2em] font-semibold text-photonNavy hover:text-photonBlue transition-all">
+            ← Home
+        </a>
+    </nav>
+
+    <!-- CONFIRMATION CARD -->
+    <main class="flex-grow flex items-center justify-center px-4 py-12 sm:py-16">
+        <div class="max-w-xl w-full text-center p-8 sm:p-14 success-card rounded-3xl" data-aos="zoom-in" data-aos-duration="750">
+
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-academyAmber/20 text-photonNavy text-[10px] font-bold uppercase tracking-[0.22em] mb-7">
+                Powered by Photon Intelligence
+            </div>
+
+            <div class="w-16 h-16 bg-photonIce border border-photonSky/60 rounded-full flex items-center justify-center mx-auto mb-8 transition-transform hover:scale-105 duration-300">
+                <svg class="w-8 h-8 text-royalBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl italic mb-5 text-photonNavy tracking-tight">
+                We’ve got your message!
+            </h1>
+
+            <p class="text-photonMuted leading-relaxed mb-9 text-sm sm:text-lg">
+                Thank you for reaching out to Photon Intelligence (Photon Ink Limited). We have received your details and our team is reviewing your request—expect a follow-up via email shortly.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <a href="index.html" class="bg-royalBlue text-white px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-bold hover:bg-photonNavy transition-all shadow-md shadow-royalBlue/20">
+                    Return to Homepage
+                </a>
+                <a href="contact.html" class="border border-photonNavy/25 text-photonNavy px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold hover:border-photonBlue hover:text-photonBlue transition-all">
+                    Send Another Note
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-8 border-t border-photonIce bg-photonIce/30 text-center px-6">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-photonMuted">
+            © 2026 Photon Ink Limited. All Rights Reserved.
+        </p>
+    </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({ once: true });
+        AOS.init({ once: true, duration: 750 });
     </script>
 </body>
 </html>
